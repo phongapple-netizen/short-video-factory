@@ -32,5 +32,5 @@ for(const f of ['ffprobe.json','verification.json','audio-report.json'])if(exist
 copyFileSync(`${dir}/review/safe-area-report.json`,`${reports}/safe-area-report.json`);
 const rows=loadCases(),current=rows.find(c=>c.id===entry.id);Object.assign(current,{preview:target,smallPreview:small,previewCover:cover,subtitles,stage:'published',status:'正式版',seconds:expectedSeconds(entry)});writeFileSync('cases.json',JSON.stringify(rows,null,2)+'\n');
 writeFileSync(`${reports}/delivery.json`,JSON.stringify({id:entry.id,current:true,visualReviewRecorded:true,files:{video:target,small,cover,subtitles},renderCommand:`npm run render:case -- ${entry.id} final`},null,2)+'\n');
-const copy=`${reports}/douyin-copy.md`;if(!existsSync(copy))writeFileSync(copy,`# ${entry.title}\n\n请按本期具体内容填写发布文案、评论引导和话题标签；这是待填写的交付草稿。\n`);
+const copy=`${reports}/douyin-copy.md`;if(!existsSync(copy))writeFileSync(copy,`# ${entry.title}\n\n请按本期具体内容填写发布文案、评论引导和话题标签；这是待填写的交付草稿。\n\n发布前：配音由 AI 合成，在抖音发布页的“自主声明”里选“内容由AI生成”。\n`);
 run(process.execPath,['scripts/sync-registry.mjs']);console.log(`交付文件已准备好：${target}；请完善 ${copy}，并在授权范围内推送。`);

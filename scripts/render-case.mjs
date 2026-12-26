@@ -25,4 +25,5 @@ if(entry.cover)run('npx',['remotion','still','src/index.ts',entry.cover,`${dir}/
 const cues=entry.sentenceCaptions?readJSON(entry.sentenceCaptions):readCaptions(entry);if(cues.length)writeFileSync(`${dir}/captions.srt`,srt(cues));
 run('python3',['scripts/verify-video.py',`${dir}/${id}.mp4`,'--seconds',String(expectedSeconds(entry)),...(quality==='draft'?['--draft']:[]),...(!ready?['--silent']:[])]);
 writeFileSync(`${dir}/delivery.json`,JSON.stringify({id,quality,sourceSignature:signature,version:entry.stage,durationSeconds:expectedSeconds(entry),narration:ready?'measured':entry.narrated?'planned-draft':'silent-example',video:`${id}.mp4`,cover:entry.cover?'cover.png':null,subtitles:cues.length?'captions.srt':null},null,2)+'\n');
+spawnSync(process.execPath,['scripts/check-pace.mjs',id,`${dir}/${id}.mp4`],{stdio:'inherit'});
 console.log(`完成：${dir}/${id}.mp4`);

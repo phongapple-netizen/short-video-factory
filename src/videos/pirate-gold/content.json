@@ -202,6 +202,7 @@
     "lead_in_seconds": 0.22,
     "tail_seconds": 0.28,
     "cue_gap_seconds": 0.15,
-    "align_to_voice": true
+    "align_to_voice": true,
+    "trim_silence": false
   }
 }
