@@ -131,66 +131,66 @@
     ]
   },
   "timingMode": "measured",
-  "duration": 83.83333333333334,
-  "durationInFrames": 2515,
+  "duration": 73.83333333333333,
+  "durationInFrames": 2215,
   "voice": "zh-CN-XiaoxiaoNeural",
   "rate": "+5%",
   "scenes": [
     {
       "id": "01",
       "start": 0,
-      "end": 8.966666666666667,
-      "durationInFrames": 269,
+      "end": 7.666666666666667,
+      "durationInFrames": 230,
       "audioDuration": 8.304,
-      "charactersPerSecond": 3.85
+      "charactersPerSecond": 4.65
     },
     {
       "id": "02",
-      "start": 8.966666666666667,
-      "end": 19.333333333333336,
-      "durationInFrames": 311,
+      "start": 7.666666666666667,
+      "end": 16.766666666666666,
+      "durationInFrames": 273,
       "audioDuration": 9.696000000000002,
-      "charactersPerSecond": 4.23
+      "charactersPerSecond": 4.99
     },
     {
       "id": "03",
-      "start": 19.333333333333336,
-      "end": 29.300000000000004,
-      "durationInFrames": 299,
+      "start": 16.766666666666666,
+      "end": 25.43333333333333,
+      "durationInFrames": 260,
       "audioDuration": 9.288,
-      "charactersPerSecond": 3.88
+      "charactersPerSecond": 4.63
     },
     {
       "id": "04",
-      "start": 29.300000000000004,
-      "end": 40.2,
-      "durationInFrames": 327,
+      "start": 25.43333333333333,
+      "end": 35.06666666666666,
+      "durationInFrames": 289,
       "audioDuration": 10.224,
-      "charactersPerSecond": 4.4
+      "charactersPerSecond": 5.14
     },
     {
       "id": "05",
-      "start": 40.2,
-      "end": 55.13333333333334,
-      "durationInFrames": 448,
+      "start": 35.06666666666666,
+      "end": 48.133333333333326,
+      "durationInFrames": 392,
       "audioDuration": 14.112,
-      "charactersPerSecond": 4.11
+      "charactersPerSecond": 4.89
     },
     {
       "id": "06",
-      "start": 55.13333333333334,
-      "end": 66.4,
-      "durationInFrames": 338,
+      "start": 48.133333333333326,
+      "end": 58.16666666666666,
+      "durationInFrames": 301,
       "audioDuration": 10.608,
-      "charactersPerSecond": 4.43
+      "charactersPerSecond": 5.13
     },
     {
       "id": "07",
-      "start": 66.4,
-      "end": 83.83333333333334,
-      "durationInFrames": 523,
+      "start": 58.16666666666666,
+      "end": 73.83333333333333,
+      "durationInFrames": 470,
       "audioDuration": 16.608,
-      "charactersPerSecond": 4.15
+      "charactersPerSecond": 4.77
     }
   ],
   "captions": [
@@ -198,10 +198,13 @@
       "id": "s01-01",
       "text": "两百万个分子里，左手只多1个。",
       "voiceText": "两百万个分子里，左手只多一个。",
+      "emphasis": [
+        "只多1个"
+      ],
       "scene": "01",
-      "start": 0.22,
-      "end": 3.508,
-      "duration": 3.288,
+      "start": 0,
+      "end": 2.8439170000000003,
+      "duration": 2.8439170000000003,
       "provider": "edge-tts",
       "audio": "assets/chiral-ep2/audio/s01-01-10a2853dfdab045a.mp3"
     },
@@ -209,10 +212,13 @@
       "id": "s01-02",
       "text": "三轮反应后，几乎全成了左手！\n这就是硖合反应。",
       "voiceText": "三轮反应后，几乎全成了左手！这就是硖合反应。",
+      "emphasis": [
+        "几乎全成了左手"
+      ],
       "scene": "01",
-      "start": 3.658,
-      "end": 8.674,
-      "duration": 5.016,
+      "start": 2.892834,
+      "end": 7.471876,
+      "duration": 4.579041999999999,
       "provider": "edge-tts",
       "audio": "assets/chiral-ep2/audio/s01-02-137e6cc213e4b796.mp3"
     },
@@ -221,9 +227,9 @@
       "text": "上集说到：分子有左右手，\nee表示偏了多少。",
       "voiceText": "上集说到，分子有左右手，ee表示偏了多少。",
       "scene": "02",
-      "start": 9.186666666666667,
-      "end": 13.674666666666667,
-      "duration": 4.488,
+      "start": 7.762124666666667,
+      "end": 11.793541666666666,
+      "duration": 4.031417,
       "provider": "edge-tts",
       "audio": "assets/chiral-ep2/audio/s02-01-2853ef0722930626.mp3"
     },
@@ -231,10 +237,13 @@
       "id": "s02-02",
       "text": "两百万个里多1个，\nee只有0.00005%。",
       "voiceText": "两百万个里只多一个，ee只有百分之零点零零零零五。",
+      "emphasis": [
+        "0.00005%"
+      ],
       "scene": "02",
-      "start": 13.824666666666669,
-      "end": 19.03266666666667,
-      "duration": 5.208,
+      "start": 11.834124666666668,
+      "end": 16.58341666666667,
+      "duration": 4.749292000000001,
       "provider": "edge-tts",
       "audio": "assets/chiral-ep2/audio/s02-02-966d386a628f9c75.mp3"
     },
@@ -242,10 +251,13 @@
       "id": "s03-01",
       "text": "硖合发现：这个反应的产物，\n自己就是催化剂。",
       "voiceText": "硖合发现，这个反应的产物，自己就是催化剂。",
+      "emphasis": [
+        "自己就是催化剂"
+      ],
       "scene": "03",
-      "start": 19.553333333333335,
-      "end": 24.113333333333333,
-      "duration": 4.56,
+      "start": 16.865624666666665,
+      "end": 20.952499666666665,
+      "duration": 4.086874999999999,
       "provider": "edge-tts",
       "audio": "assets/chiral-ep2/audio/s03-01-32306d0f00a76152.mp3"
     },
@@ -254,9 +266,9 @@
       "text": "左手产物帮着造左手，\n右手产物帮着造右手。",
       "voiceText": "左手产物帮着造左手，右手产物帮着造右手。",
       "scene": "03",
-      "start": 24.263333333333335,
-      "end": 28.991333333333337,
-      "duration": 4.728,
+      "start": 20.999374666666665,
+      "end": 25.243291666666664,
+      "duration": 4.243917000000001,
       "provider": "edge-tts",
       "audio": "assets/chiral-ep2/audio/s03-02-b827c27a02453d6d.mp3"
     },
@@ -264,10 +276,13 @@
       "id": "s04-01",
       "text": "可左右手按同样速度复制，\n比例根本不会变！",
       "voiceText": "可如果左右手按同样速度复制，比例根本不会变！",
+      "emphasis": [
+        "比例根本不会变"
+      ],
       "scene": "04",
-      "start": 29.520000000000003,
-      "end": 33.96,
-      "duration": 4.44,
+      "start": 25.52583333333333,
+      "end": 29.503791333333332,
+      "duration": 3.977958,
       "provider": "edge-tts",
       "audio": "assets/chiral-ep2/audio/s04-01-a5e6e850f313ef25.mp3"
     },
@@ -275,10 +290,13 @@
       "id": "s04-02",
       "text": "51∶49，翻倍后102∶98，\n比例没变。",
       "voiceText": "五十一比四十九，翻倍后是一百零二比九十八，比例一点没变。",
+      "emphasis": [
+        "比例没变"
+      ],
       "scene": "04",
-      "start": 34.11000000000001,
-      "end": 39.894000000000005,
-      "duration": 5.784,
+      "start": 29.54404133333333,
+      "end": 34.87716633333333,
+      "duration": 5.333125,
       "provider": "edge-tts",
       "audio": "assets/chiral-ep2/audio/s04-02-f30786723e6ee1b2.mp3"
     },
@@ -286,10 +304,13 @@
       "id": "s05-01",
       "text": "关键：左右手会配对，\n一左一右配成的对就“罢工”。",
       "voiceText": "关键在于，左右手会配对，一左一右配成的对就罢工了。",
+      "emphasis": [
+        "“罢工”"
+      ],
       "scene": "05",
-      "start": 40.42,
-      "end": 45.772000000000006,
-      "duration": 5.352,
+      "start": 35.158833666666666,
+      "end": 40.03750066666666,
+      "duration": 4.878667,
       "provider": "edge-tts",
       "audio": "assets/chiral-ep2/audio/s05-01-88c140cfb0f921fb.mp3"
     },
@@ -297,10 +318,13 @@
       "id": "s05-02",
       "text": "每次配对，左右各少一个，\n两边的差却一点不少。",
       "voiceText": "每次配对，左右各少一个，两边的差却一点不少。",
+      "emphasis": [
+        "差却一点不少"
+      ],
       "scene": "05",
-      "start": 45.922000000000004,
-      "end": 50.53,
-      "duration": 4.608,
+      "start": 40.08516766666666,
+      "end": 44.21350066666666,
+      "duration": 4.128333,
       "provider": "edge-tts",
       "audio": "assets/chiral-ep2/audio/s05-02-dbcd8db996392b5f.mp3"
     },
@@ -308,10 +332,13 @@
       "id": "s05-03",
       "text": "少数派越来越少，偏差就被放大了。",
       "voiceText": "少数派越来越少，偏差就被一轮轮放大了。",
+      "emphasis": [
+        "偏差就被放大了"
+      ],
       "scene": "05",
-      "start": 50.68000000000001,
-      "end": 54.83200000000001,
-      "duration": 4.152,
+      "start": 44.25204266666667,
+      "end": 47.94041766666666,
+      "duration": 3.6883750000000006,
       "provider": "edge-tts",
       "audio": "assets/chiral-ep2/audio/s05-03-409c1693bc17d940.mp3"
     },
@@ -319,10 +346,13 @@
       "id": "s06-01",
       "text": "2003年的实验：从约0.00005%出发，",
       "voiceText": "二零零三年的实验，从约百分之零点零零零零五出发，",
+      "emphasis": [
+        "0.00005%"
+      ],
       "scene": "06",
-      "start": 55.35333333333334,
-      "end": 60.29733333333334,
-      "duration": 4.944,
+      "start": 48.22633333333333,
+      "end": 52.743958333333325,
+      "duration": 4.517625,
       "provider": "edge-tts",
       "audio": "assets/chiral-ep2/audio/s06-01-a8b21822eae974e6.mp3"
     },
@@ -330,10 +360,13 @@
       "id": "s06-02",
       "text": "第一轮57%，第二轮99%，\n第三轮超过99.5%！",
       "voiceText": "第一轮百分之五十七，第二轮九十九，第三轮超过九十九点五！",
+      "emphasis": [
+        "99.5%"
+      ],
       "scene": "06",
-      "start": 60.44733333333334,
-      "end": 66.11133333333333,
-      "duration": 5.664,
+      "start": 52.78645833333333,
+      "end": 57.986666333333325,
+      "duration": 5.200208000000001,
       "provider": "edge-tts",
       "audio": "assets/chiral-ep2/audio/s06-02-37cd546484e3de95.mp3"
     },
@@ -341,10 +374,13 @@
       "id": "s07-01",
       "text": "一点点偏差，靠反应自己\n就能放大成几乎全部。",
       "voiceText": "这说明一点点偏差，靠反应自己就能放大成几乎全部。",
+      "emphasis": [
+        "几乎全部"
+      ],
       "scene": "07",
-      "start": 66.62,
-      "end": 71.828,
-      "duration": 5.208,
+      "start": 58.267166666666654,
+      "end": 63.04304166666665,
+      "duration": 4.775874999999999,
       "provider": "edge-tts",
       "audio": "assets/chiral-ep2/audio/s07-01-9b64fd443c0b79a9.mp3"
     },
@@ -352,10 +388,13 @@
       "id": "s07-02",
       "text": "生命里的氨基酸几乎都是左手型，\n这种放大是一种可能的解释。",
       "voiceText": "生命里的氨基酸几乎都是左手型，这种放大是一种可能的解释。",
+      "emphasis": [
+        "几乎都是左手型"
+      ],
       "scene": "07",
-      "start": 71.97800000000001,
-      "end": 77.906,
-      "duration": 5.928,
+      "start": 63.08854166666666,
+      "end": 68.56612466666665,
+      "duration": 5.477583000000001,
       "provider": "edge-tts",
       "audio": "assets/chiral-ep2/audio/s07-02-a31ffda1b0af18c9.mp3"
     },
@@ -363,10 +402,13 @@
       "id": "s07-03",
       "text": "最初那一点偏差从哪来？\n至今还在研究。评论区聊聊！",
       "voiceText": "最初那一点偏差从哪来？至今还在研究，评论区聊聊！",
+      "emphasis": [
+        "评论区聊聊"
+      ],
       "scene": "07",
-      "start": 78.05600000000001,
-      "end": 83.528,
-      "duration": 5.472,
+      "start": 68.60933266666666,
+      "end": 73.64904066666665,
+      "duration": 5.039707999999999,
       "provider": "edge-tts",
       "audio": "assets/chiral-ep2/audio/s07-03-3f4fde44d09b05f2.mp3"
     }
