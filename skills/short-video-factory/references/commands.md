@@ -14,6 +14,7 @@ npm run check:factory
 npm run registry:check
 npm run review:case -- MyVideo
 npm run render:case -- MyVideo final
+npm run pace:case -- MyVideo          # silence share and still-picture report
 npm run deliver:case -- MyVideo --reviewed
 npm run deliver:case -- MyVideo --verify-links  # after an authorized push
 ```

@@ -17,6 +17,7 @@
     "check:factory": "node scripts/check-factory.mjs",
     "review:case": "node scripts/review-case.mjs",
     "voice:case": "python3 scripts/prepare-voice.py",
+    "pace:case": "node scripts/check-pace.mjs",
     "deliver:case": "node scripts/deliver-case.mjs",
     "skill:install": "node scripts/install-skill.mjs",
     "test:factory": "node --test scripts/factory.test.mjs",

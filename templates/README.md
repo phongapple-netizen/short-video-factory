@@ -14,9 +14,10 @@ npm run new:video -- MyChemistry --subject chemistry
 - `content.json`：选题、品牌、字幕、配音文案、计划分镜、模型输入、来源。结构见 `schemas/content.schema.json`；字幕短句，最多两行，配音独立保存自然读法。
 - `Diagram.tsx`：本题的图形/地图/实验模型。初始组件提供三角形、地图路线、受力图、粒子守恒示例；历史复杂地图以 `ChibiMapFull` 的SVG world为参考。不要把多步解释只做成文字卡片。
 - `runtime.json`：生成时标记 `timingMode: planned`，只用于版式预览。真实配音完成后改为 `measured`，以实测音频安排字幕与动画。正式渲染会拒绝没有实测配音或文案与缓存时间轴不一致的草稿。改稿后重新生成或用--cached-only重新计时。
-- `Registration.tsx`：独立视频和封面注册，保留唯一ID；`src/videos/registered.tsx`由登记表生成。
+- 字幕每行不超过18个字，过长时 `check:factory` 会提示；每句的 `emphasis` 是要变色的重点词，必须是字幕里的原文。`takeaways` 是结尾“一图记住”的条目，`tag` 是右上角栏目名。
+- `Registration.tsx`：独立视频和封面注册，已接好 `episode-shell` 外壳；保留唯一ID；`src/videos/registered.tsx`由登记表生成。
 
-先建立模型断言，再生成声音。`npm run voice:case -- MyMath` 生成逐句音频；已有相同文本、声音与语速的缓存会复用。每镜时长为 `max(计划秒数, 0.3 + 所有配音时长 + 句间停顿 + 0.5)`，向上对齐30fps。语速超4.8字/秒会提示；文案不变而时长超标时明确报告，不能偷偷改变目标。
+先建立模型断言，再生成声音。`npm run voice:case -- MyMath` 生成逐句音频；已有相同文本、声音与语速的缓存会复用。每镜时长跟随配音（`align_to_voice`），停顿按人声之间计算：句间0.32秒、换镜0.55秒，向上对齐30fps。语速超5.8字/秒会提示；文案不变而时长超标时明确报告，不能偷偷改变目标。
 
 成功案例参考：
 

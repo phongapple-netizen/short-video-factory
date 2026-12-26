@@ -1,5 +1,5 @@
 """Generate or reuse per-cue narration, then build a measured common timeline."""
-import argparse,asyncio,hashlib,json,math,os,subprocess
+import argparse,asyncio,hashlib,json,math,os,re,subprocess
 from pathlib import Path
 from xml.sax.saxutils import escape
 root=Path(__file__).resolve().parents[1]
@@ -8,6 +8,26 @@ rows=json.loads((root/'cases.json').read_text());entry=next((c for c in rows if 
 if not entry or not entry.get('content'):raise SystemExit('此命令用于新模板；现有三个案例的配音脚本见 standards/WORKFLOW.md。')
 content=json.loads((root/entry['content']).read_text());profile=json.loads((root/'standards/douyin-profile.json').read_text());settings={**profile['speech'],**content.get('voice',{})};fps=profile['video']['fps']
 voice=settings.get('voice') or settings['history_voice' if content['subject']=='history' else 'math_voice'];rate=settings['rate'];directory=root/'public'/entry['assets']/'audio';directory.mkdir(parents=True,exist_ok=True)
+def speech_edges(path,duration):
+ """Seconds of silence before and after the spoken part of one clip."""
+ log=subprocess.run(['ffmpeg','-hide_banner','-nostdin','-i',str(path),'-af','silencedetect=noise=-42dB:d=0.08','-f','null','-'],capture_output=True,text=True,check=True).stderr
+ starts=[float(x) for x in re.findall(r'silence_start: (-?[\d.]+)',log)];ends=[float(x) for x in re.findall(r'silence_end: ([\d.]+)',log)]
+ lead=ends[0] if starts and ends and starts[0]<=.03 else 0.0
+ trail=duration-starts[-1] if starts and (len(ends)<len(starts) or ends[-1]>=duration-.05) else 0.0
+ return (lead,trail) if lead+trail<duration*.8 else (0.0,0.0)
+def place(clips,first):
+ """Offsets of each clip inside its scene: ([(start,end)],spoken seconds,scene seconds)."""
+ if not settings.get('trim_silence'):
+  at=settings['lead_in_seconds'];spans=[]
+  for c in clips:spans.append((at,at+c[3]));at+=c[3]+settings['cue_gap_seconds']
+  return spans,sum(c[3] for c in clips),spans[-1][1]+settings['tail_seconds']
+ # TTS clips carry their own silence (about 0.2s before, 0.55s after). Pauses are measured between spoken sounds;
+ # the audio files stay untouched, playback simply stops after the last sound.
+ mouth=settings['opening_pause_seconds'] if first else settings['scene_pause_seconds']/2;spans=[];spoken=0
+ for c in clips:
+  lead,trail=speech_edges(c[2],c[3]);start=max(spans[-1][1] if spans else 0,mouth-lead);last=start+c[3]-trail
+  spans.append((start,min(start+c[3],last+settings['clip_tail_keep_seconds'])));spoken+=c[3]-lead-trail;mouth=last+settings['sentence_pause_seconds']
+ return spans,spoken,last+settings['scene_pause_seconds']/2
 cache=[]
 for scene in content['scenes']:
  for cue in scene['cues']:
@@ -39,14 +59,14 @@ for scene in content['scenes']:
 scenes=[];captions=[];cursor=0
 for scene in content['scenes']:
  clips=[c for c in cache if c[0]['id']==scene['id']]
- voice_seconds=sum(c[3] for c in clips)+settings['cue_gap_seconds']*max(0,len(clips)-1)
- measured_seconds=settings['lead_in_seconds']+voice_seconds+settings['tail_seconds']
- duration=math.ceil((measured_seconds if settings.get('align_to_voice') else max(scene['plannedSeconds'],measured_seconds))*fps)/fps
- start=cursor;cursor+=duration;at=start+settings['lead_in_seconds'];characters=sum(sum(ch.isalnum() for ch in c[1]['voiceText']) for c in clips);cps=characters/max(.001,sum(c[3] for c in clips))
+ spans,voice_seconds,measured_seconds=place(clips,not scenes)
+ duration=math.ceil(round((measured_seconds if settings.get('align_to_voice') else max(scene['plannedSeconds'],measured_seconds))*fps,6))/fps
+ start=cursor;cursor+=duration;characters=sum(sum(ch.isalnum() for ch in c[1]['voiceText']) for c in clips);cps=characters/max(.001,voice_seconds)
+ limit=settings['warn_spoken_characters_per_second' if settings.get('trim_silence') else 'warn_characters_per_second']
  scenes.append({'id':scene['id'],'start':start,'end':cursor,'durationInFrames':round(duration*fps),'audioDuration':sum(c[3] for c in clips),'charactersPerSecond':round(cps,2)})
- for _,cue,path,length,actual_provider in clips:
-  captions.append({**cue,'scene':scene['id'],'start':at,'end':at+length,'duration':length,'provider':actual_provider,'audio':path.relative_to(root/'public').as_posix()});at+=length+settings['cue_gap_seconds']
- print(f'{scene["id"]}: {start:.2f}–{cursor:.2f}s | 配音 {voice_seconds:.2f}s | {cps:.2f}字/秒'+(' WARNING: 超过4.8字/秒' if cps>settings['warn_characters_per_second'] else ''))
+ for (_,cue,path,length,actual_provider),(begin,finish) in zip(clips,spans):
+  captions.append({**cue,'scene':scene['id'],'start':start+begin,'end':start+finish,'duration':finish-begin,'provider':actual_provider,'audio':path.relative_to(root/'public').as_posix()})
+ print(f'{scene["id"]}: {start:.2f}–{cursor:.2f}s | 配音 {voice_seconds:.2f}s | {cps:.2f}字/秒'+(f' WARNING: 超过{limit}字/秒' if cps>limit else ''))
 narration_source={'voice':voice,'rate':rate,'scenes':[{'id':s['id'],'plannedSeconds':s['plannedSeconds'],'cues':[{k:c[k] for k in ['id','text','voiceText']} for c in s['cues']]} for s in content['scenes']]}
 runtime={'providers':sorted({c[4] for c in cache}),'narrationSource':narration_source,'timingMode':'measured','duration':cursor,'durationInFrames':round(cursor*fps),'voice':voice,'rate':rate,'scenes':scenes,'captions':captions}
 (root/entry['captions']['file']).write_text(json.dumps(runtime,ensure_ascii=False,indent=2)+'\n');entry['seconds']=cursor;(root/'cases.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')

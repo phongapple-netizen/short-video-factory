@@ -27,12 +27,12 @@
 ## 一次制作的步骤
 
 1. 阅读AGENTS、配置、登记表和参考案例；用户已有修改先保留。明确本条只讲清什么、受众/年级、事实、条件和结论。
-2. 新选题：`npm run new:video -- UniqueId --subject math|history|physics|chemistry`。编辑content与Diagram；模板中的样例不是最终题目。
+2. 新选题：`npm run new:video -- UniqueId --subject math|history|physics|chemistry`。编辑content与Diagram；模板中的样例不是最终题目。新片使用`src/kits/episode-shell`外壳：字幕、章节进度、内容卡片和配音已接好，只需提供逐镜的场景组件；`camera`让镜头跟着讲解走，每句的`emphasis`标出字幕重点词，`takeaways`是结尾要点卡。完整写法见`src/videos/chiral-ep2/Episode.tsx`。
 3. 验证模型与资料。数学断言图形关系、计数和结果；历史记录出处，区别史实/解释/示意图；物理核对方向、单位和边界；化学核对配平、守恒、条件与现象。适龄方法不能被高级方法悄悄替代。
-4. 逐句保存`text`与`voiceText`。新模板运行`npm run voice:case -- Id`；音频按文本+声音+语速缓存，每段计时来自ffprobe。失败时保护旧缓存和运行时间轴。默认数学晓晓、历史云希，Edge失败可以使用配置的Azure环境变量；不打印/保存密钥。缺少可用服务时报告声音未完成，不伪造成功。本机网络无法访问配音服务时，在GitHub Actions手动运行“Generate narration”（仓库Secret：`AZURE_SPEECH_KEY`、`AZURE_SPEECH_REGION`），它把配音缓存与实测时间轴提交回运行所在的分支。
+4. 逐句保存`text`与`voiceText`。新模板运行`npm run voice:case -- Id`；音频按文本+声音+语速缓存，每段计时来自ffprobe；停顿按人声之间计算，合成语音自带的句首句尾空白不再叠加（`speech.trim_silence`）。只改停顿不改文案时加`--cached-only`重算，不会重新合成。失败时保护旧缓存和运行时间轴。默认数学晓晓、历史云希，Edge失败可以使用配置的Azure环境变量；不打印/保存密钥。缺少可用服务时报告声音未完成，不伪造成功。本机网络无法访问配音服务时，在GitHub Actions手动运行“Generate narration”（仓库Secret：`AZURE_SPEECH_KEY`、`AZURE_SPEECH_REGION`），它把配音缓存与实测时间轴提交回运行所在的分支。
 5. `npm run typecheck && npm run check:factory && npm run registry:check`。
 6. `npm run review:case -- Id`导出首帧、每镜开始/中间/结束、封面与HTML索引。新模板和完整赤壁支持DOM审计；未标注的旧例报告`not-instrumented`，必须看实际帧，不能宣称自动检查了它所有布局。逐帧检查语义、模型、遮挡、字号、对比度、镜头节奏及切换重影。
-7. 在请求完整导出时运行`npm run render:case -- Id final`，按共享配置渲染、两遍loudnorm、校验编码后的文件，导出封面、SRT、ffprobe与响度报告。默认concurrency1，资源足够可设`REMOTION_CONCURRENCY=2`。浏览器路径通过环境变量选择，不写死到跨平台脚本。
+7. 在请求完整导出时运行`npm run render:case -- Id final`，按共享配置渲染、两遍loudnorm、校验编码后的文件，导出封面、SRT、ffprobe与响度报告，最后打印节奏报告（空白占比、讲解区静止时长）。默认concurrency1，资源足够可设`REMOTION_CONCURRENCY=2`。浏览器路径通过环境变量选择，不写死到跨平台脚本。
 8. 查看并确认画面后运行`npm run deliver:case -- Id --reviewed`。这是制作者记录已自检，不要求用户额外批准。交付检查预览与成片的源文件签名，拒绝改稿后未重渲染的旧片或draft。复制原画质、生成同尺寸较小下载版、封面、SRT与报告，更新当前入口，填好输出文案文件。
 9. 按用户已授权范围提交/推送；不force-push，不提交密钥、node_modules或重复raw。推送后`npm run deliver:case -- Id --verify-links`验证实际视频/PNG/SRT下载，报告当前ID、实测时长、响度、命令及限制。
 
@@ -55,4 +55,4 @@
 
 `render:case`只产出，不自动推送。`deliver:case`只准备交付文件与登记，不自动对外发布。Skill承接用户已有授权继续提交推送，不额外增设批准流程。
 
-物理、化学目前有模板和检查指南，还没有本账号完成的正式参考成片；不能把样例称为成功案例。
+物理参考`MpembaEffect`、`SpringDrop`，化学参考`ChiralEp1`、`ChiralEp2`；四个JSON样例只是起步素材，不能称为成功案例。

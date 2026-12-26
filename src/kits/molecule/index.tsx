@@ -1,4 +1,5 @@
 import React from 'react';
+import {useCurrentFrame} from 'remotion';
 import {Rod} from '../rod-board';
 
 // 分子与手性套件：球棍分子（可镜像、可旋转、可设为无手性）、手掌、手套受体、计数点阵。
@@ -7,6 +8,13 @@ import {Rod} from '../rod-board';
 export const MOL = {
   L: '#2F7BD9', R: '#E8742E', dead: '#B9C0C6', c: '#2B2F33', a: '#E04F5F', b: '#3FB37F', d: '#F2C230', h: '#FFFFFF', bond: '#9AA4AE',
 } as const;
+
+/** 分子的轻微晃动。相位由位置决定：叠在一起对比的两个分子会同步晃动，不影响“能否重合”的判断 */
+const sway = (frame: number, x: number, y: number) => ({
+  spin: 4 * Math.sin(frame / 26 + x * 0.013 + y * 0.007), lift: 5 * Math.sin(frame / 33 + x * 0.009 - y * 0.011),
+});
+/** 计数点的布朗运动；幅度小于点间距，不会互相遮挡，也不改变个数 */
+export const jitter = (frame: number, i: number, amp = 2.4) => ({dx: amp * Math.sin(frame / 8 + i * 1.73), dy: amp * Math.cos(frame / 9.5 + i * 2.39)});
 
 export const Ball: React.FC<{x: number; y: number; r: number; color: string}> = ({x, y, r, color}) => (
   <g>
@@ -21,6 +29,7 @@ export const Ball: React.FC<{x: number; y: number; r: number; color: string}> = 
  */
 export const Molecule: React.FC<{x: number; y: number; s?: number; flip?: number; turn?: number; dim?: number; ring?: string; achiral?: boolean; spin?: number}> =
   ({x, y, s = 1, flip = 1, turn = 0, dim = 1, ring, achiral = false, spin = 0}) => {
+    const {spin: swing, lift} = sway(useCurrentFrame(), x, y);
     const sx = flip * Math.cos((turn * Math.PI) / 180);
     const arms = [
       {dx: 0, dy: -62, c: MOL.h, r: 16},
@@ -29,7 +38,7 @@ export const Molecule: React.FC<{x: number; y: number; s?: number; flip?: number
       {dx: 18, dy: 54, c: MOL.d, r: 20},
     ];
     return (
-      <g transform={`translate(${x},${y}) rotate(${spin}) scale(${s * sx},${s})`} opacity={dim}>
+      <g transform={`translate(${x},${y + lift * s}) rotate(${spin + swing}) scale(${s * sx},${s})`} opacity={dim}>
         {ring && <circle cx={0} cy={0} r={92} fill="none" stroke={ring} strokeWidth={8 / s} opacity={0.9} />}
         {arms.map((a, i) => <Rod key={i} p={{x: 0, y: 0}} q={{x: a.dx, y: a.dy}} color={MOL.bond} width={10} joints={false} />)}
         {arms.map((a, i) => <Ball key={i} x={a.dx} y={a.dy} r={a.r} color={a.c} />)}
@@ -58,10 +67,14 @@ export const Hand: React.FC<{x: number; y: number; s?: number; flip?: number; co
 
 /** 计数点阵：从 (x,y) 开始按列数排布 n 个圆点 */
 export const Dots: React.FC<{x: number; y: number; n: number; color: string; cols?: number; r?: number; gap?: number; dim?: number}> =
-  ({x, y, n, color, cols = 10, r = 11, gap = 30, dim = 1}) => (
-    <g opacity={dim}>
-      {Array.from({length: Math.max(0, Math.round(n))}).map((_, i) => (
-        <circle key={i} cx={x + (i % cols) * gap} cy={y + Math.floor(i / cols) * gap} r={r} fill={color} stroke="rgba(0,0,0,0.25)" strokeWidth={2} />
-      ))}
-    </g>
-  );
+  ({x, y, n, color, cols = 10, r = 11, gap = 30, dim = 1}) => {
+    const frame = useCurrentFrame();
+    return (
+      <g opacity={dim}>
+        {Array.from({length: Math.max(0, Math.round(n))}).map((_, i) => {
+          const {dx, dy} = jitter(frame, i);
+          return <circle key={i} cx={x + (i % cols) * gap + dx} cy={y + Math.floor(i / cols) * gap + dy} r={r} fill={color} stroke="rgba(0,0,0,0.25)" strokeWidth={2} />;
+        })}
+      </g>
+    );
+  };

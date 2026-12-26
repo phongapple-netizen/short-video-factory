@@ -1,7 +1,7 @@
 import React from 'react';
 import {interpolate, random} from 'remotion';
 import {FONT, progress} from '../../kits/rod-board';
-import {Dots, Hand, MOL, Molecule} from '../../kits/molecule';
+import {Dots, Hand, MOL, Molecule, jitter} from '../../kits/molecule';
 import {Banner, CX, EpisodeShell, H, LabPaper, Label, SAFE, W, enter, makeCueAt, type Runtime, type SceneProps} from '../../kits/episode-shell';
 import {CAT, CAT_EE, EE_EXAMPLE, PAIRS, PAIR_EE, eeOf, productEe} from './model';
 import content from './content.json';
@@ -134,8 +134,8 @@ const Scene05 = ({frame, fps}: SceneProps) => {
         <Dots x={CX - 285} y={500} n={L} color={MOL.L} cols={20} r={11} gap={30} />
         {/* 右手点接在左手点之后 */}
         {Array.from({length: 100 - L}).map((_, i) => {
-          const k = L + i;
-          return <circle key={i} cx={CX - 285 + (k % 20) * 30} cy={500 + Math.floor(k / 20) * 30} r={11} fill={MOL.R} stroke="rgba(0,0,0,0.25)" strokeWidth={2} />;
+          const k = L + i, {dx, dy} = jitter(frame, k);
+          return <circle key={i} cx={CX - 285 + (k % 20) * 30 + dx} cy={500 + Math.floor(k / 20) * 30 + dy} r={11} fill={MOL.R} stroke="rgba(0,0,0,0.25)" strokeWidth={2} />;
         })}
       </Svg>
       <div data-safe style={{position: 'absolute', left: CX - 330, width: 660, top: 670, display: 'flex', justifyContent: 'space-between',

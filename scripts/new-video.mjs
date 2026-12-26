@@ -17,7 +17,30 @@ for(const s of content.scenes){const start=cursor,end=start+s.plannedSeconds;sce
 mkdirSync(dir,{recursive:true});mkdirSync(`public/assets/${slug}/audio`,{recursive:true});
 writeFileSync(`${dir}/content.json`,json(content));writeFileSync(`${dir}/runtime.json`,json({timingMode:'planned',duration:cursor,durationInFrames:Math.round(cursor*profile.video.fps),scenes,captions}));
 writeFileSync(`${dir}/Diagram.tsx`,"// Replace this component with this topic's geometry, map or experiment model.\nexport {SampleDiagram as Diagram} from '../../shared/SampleDiagram';\n");
-writeFileSync(`${dir}/Registration.tsx`,"import {Composition,Still} from 'remotion';\nimport {StoryVideo,StoryCover,type StoryContent,type StoryRuntime} from '../../shared/story';\nimport {W,H,FPS} from '../../shared/profile';\nimport content from './content.json';\nimport runtime from './runtime.json';\nimport {Diagram} from './Diagram';\nconst Video=(props:{debugAudit?:boolean;showSafeArea?:boolean})=><StoryVideo content={content as StoryContent} runtime={runtime as StoryRuntime} Diagram={Diagram} {...props}/>;\nconst Cover=()=><StoryCover content={content as StoryContent} Diagram={Diagram}/>;\nexport const Registration=()=> <>\n <Composition id={content.id} component={Video} durationInFrames={runtime.durationInFrames} fps={FPS} width={W} height={H} defaultProps={{debugAudit:false,showSafeArea:false}}/>\n <Still id={content.id+'Cover'} component={Cover} width={W} height={H}/>\n</>;\n");
-const rows=loadCases();rows.push({key:slug,id,title:content.title.replaceAll('\n',''),subject,template:content.template,stage:'draft',status:'模板草稿；需替换内容并生成真实配音',seconds:cursor,cover:id+'Cover',narrated:true,registration:`${dir}/Registration.tsx`,content:`${dir}/content.json`,assets:`assets/${slug}`,captions:{file:`${dir}/runtime.json`},timeline:{file:`${dir}/runtime.json`,format:'scenes'}});writeFileSync('cases.json',json(rows));
+const paper=['physics','chemistry'].includes(subject)?'lab':'paper';
+writeFileSync(`${dir}/Registration.tsx`,`import {Composition, Still} from 'remotion';
+import {EpisodeShell, LabPaper, diagramScenes, type Runtime} from '../../kits/episode-shell';
+import {StoryCover, type StoryContent} from '../../shared/story';
+import {W, H, FPS} from '../../shared/profile';
+import content from './content.json';
+import runtime from './runtime.json';
+import {Diagram} from './Diagram';
+
+// 起步时每一镜都用同一个 Diagram。正式制作时把 SCENES 换成逐镜的场景组件，
+// 用 camera 让镜头跟着讲解走，用 overlays 放不随镜头动的数字；写法见 src/videos/chiral-ep2/Episode.tsx。
+const rt = runtime as unknown as Runtime;
+const SCENES = diagramScenes(content, rt, Diagram);
+const Video = (props: {debugAudit?: boolean; showSafeArea?: boolean}) => (
+  <EpisodeShell rt={rt} content={content} scenes={SCENES} tag={content.tag} background={<LabPaper tone="${paper}" />} {...props} />
+);
+const Cover = () => <StoryCover content={content as StoryContent} Diagram={Diagram} />;
+export const Registration = () => (
+  <>
+    <Composition id={content.id} component={Video} durationInFrames={runtime.durationInFrames} fps={FPS} width={W} height={H} defaultProps={{debugAudit: false, showSafeArea: false}} />
+    <Still id={content.id + 'Cover'} component={Cover} width={W} height={H} />
+  </>
+);
+`);
+const rows=loadCases();rows.push({key:slug,id,title:content.title.replaceAll('\n',''),subject,template:content.template,stage:'draft',status:'模板草稿；需替换内容并生成真实配音',seconds:cursor,cover:id+'Cover',narrated:true,registration:`${dir}/Registration.tsx`,dependencies:['src/kits/episode-shell','src/kits/rod-board'],content:`${dir}/content.json`,assets:`assets/${slug}`,captions:{file:`${dir}/runtime.json`},timeline:{file:`${dir}/runtime.json`,format:'scenes'}});writeFileSync('cases.json',json(rows));
 const result=spawnSync(process.execPath,['scripts/sync-registry.mjs'],{stdio:'inherit'});if(result.status)process.exit(result.status);
 console.log(`已建立 ${id}；编辑 ${dir}/content.json 和 Diagram.tsx。当前时间轴为计划值，不是配音测量值。`);
