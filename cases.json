@@ -167,5 +167,255 @@
     "subtitles": "previews/pirate-gold.srt",
     "sourceRoot": "src/videos/pirate-gold",
     "assets": "assets/pirate-gold"
+  },
+  {
+    "key": "pirate-gold-ep1",
+    "id": "PirateGoldEp1",
+    "title": "五个海盗分金币·第1集：船长独吞98枚",
+    "subject": "math",
+    "template": "pirate-rounds",
+    "stage": "published",
+    "status": "正式版",
+    "seconds": 65.96666666666667,
+    "cover": "PirateGoldEp1Cover",
+    "narrated": true,
+    "registration": "src/videos/pirate-gold-ep1/Registration.tsx",
+    "content": "src/videos/pirate-gold-ep1/content.json",
+    "assets": "assets/pirate-gold-ep1",
+    "captions": {
+      "file": "src/videos/pirate-gold-ep1/runtime.json"
+    },
+    "timeline": {
+      "file": "src/videos/pirate-gold-ep1/runtime.json",
+      "format": "scenes"
+    },
+    "series": {
+      "key": "pirate-gold",
+      "episode": 1
+    },
+    "dependencies": [
+      "src/videos/pirate-gold/Pirate.tsx",
+      "src/videos/pirate-gold/model.ts",
+      "src/videos/pirate-gold/layout.ts"
+    ],
+    "preview": "previews/pirate-gold-ep1.mp4",
+    "smallPreview": "previews/pirate-gold-ep1-small.mp4",
+    "previewCover": "previews/pirate-gold-ep1-cover.png",
+    "subtitles": "previews/pirate-gold-ep1.srt"
+  },
+  {
+    "key": "pirate-gold-ep2",
+    "id": "PirateGoldEp2",
+    "title": "五个海盗分金币·第2集：只花2枚，船长拿走98枚",
+    "subject": "math",
+    "template": "pirate-rounds",
+    "stage": "published",
+    "status": "正式版",
+    "seconds": 56.93333333333334,
+    "cover": "PirateGoldEp2Cover",
+    "narrated": true,
+    "registration": "src/videos/pirate-gold-ep2/Registration.tsx",
+    "content": "src/videos/pirate-gold-ep2/content.json",
+    "assets": "assets/pirate-gold-ep2",
+    "captions": {
+      "file": "src/videos/pirate-gold-ep2/runtime.json"
+    },
+    "timeline": {
+      "file": "src/videos/pirate-gold-ep2/runtime.json",
+      "format": "scenes"
+    },
+    "series": {
+      "key": "pirate-gold",
+      "episode": 2
+    },
+    "dependencies": [
+      "src/videos/pirate-gold/Pirate.tsx",
+      "src/videos/pirate-gold/model.ts",
+      "src/videos/pirate-gold/layout.ts"
+    ],
+    "preview": "previews/pirate-gold-ep2.mp4",
+    "smallPreview": "previews/pirate-gold-ep2-small.mp4",
+    "previewCover": "previews/pirate-gold-ep2-cover.png",
+    "subtitles": "previews/pirate-gold-ep2.srt"
+  },
+  {
+    "key": "mpemba-effect",
+    "id": "MpembaEffect",
+    "title": "热水冷水谁先结冰？姆潘巴效应",
+    "subject": "physics",
+    "template": "freezer-lab",
+    "stage": "published",
+    "status": "正式版",
+    "seconds": 59.96666666666667,
+    "cover": "MpembaEffectCover",
+    "narrated": true,
+    "registration": "src/videos/mpemba-effect/Registration.tsx",
+    "content": "src/videos/mpemba-effect/content.json",
+    "assets": "assets/mpemba-effect",
+    "captions": {
+      "file": "src/videos/mpemba-effect/runtime.json"
+    },
+    "timeline": {
+      "file": "src/videos/mpemba-effect/runtime.json",
+      "format": "scenes"
+    },
+    "preview": "previews/mpemba-effect.mp4",
+    "smallPreview": "previews/mpemba-effect-small.mp4",
+    "previewCover": "previews/mpemba-effect-cover.png",
+    "subtitles": "previews/mpemba-effect.srt"
+  },
+  {
+    "key": "spring-drop",
+    "id": "SpringDrop",
+    "title": "三个弹簧铁球，谁先落地？",
+    "subject": "physics",
+    "template": "spring-drop-lab",
+    "stage": "published",
+    "status": "正式版",
+    "seconds": 68.53333333333333,
+    "cover": "SpringDropCover",
+    "narrated": true,
+    "registration": "src/videos/spring-drop/Registration.tsx",
+    "content": "src/videos/spring-drop/content.json",
+    "assets": "assets/spring-drop",
+    "captions": {
+      "file": "src/videos/spring-drop/runtime.json"
+    },
+    "timeline": {
+      "file": "src/videos/spring-drop/runtime.json",
+      "format": "scenes"
+    },
+    "preview": "previews/spring-drop.mp4",
+    "smallPreview": "previews/spring-drop-small.mp4",
+    "previewCover": "previews/spring-drop-cover.png",
+    "subtitles": "previews/spring-drop.srt"
+  },
+  {
+    "key": "minkowski-triangle",
+    "id": "MinkowskiTriangle",
+    "title": "闵可夫斯基不等式：一个三角形就能证明",
+    "subject": "math",
+    "template": "rod-board",
+    "stage": "published",
+    "status": "正式版",
+    "seconds": 47.33333333333333,
+    "cover": "MinkowskiTriangleCover",
+    "narrated": true,
+    "registration": "src/videos/minkowski-triangle/Registration.tsx",
+    "content": "src/videos/minkowski-triangle/content.json",
+    "assets": "assets/minkowski-triangle",
+    "captions": {
+      "file": "src/videos/minkowski-triangle/runtime.json"
+    },
+    "timeline": {
+      "file": "src/videos/minkowski-triangle/runtime.json",
+      "format": "scenes"
+    },
+    "dependencies": [
+      "src/kits/rod-board"
+    ],
+    "preview": "previews/minkowski-triangle.mp4",
+    "smallPreview": "previews/minkowski-triangle-small.mp4",
+    "previewCover": "previews/minkowski-triangle-cover.png",
+    "subtitles": "previews/minkowski-triangle.srt"
+  },
+  {
+    "key": "chiral-amplification",
+    "id": "ChiralAmplification",
+    "title": "分子的左右手：0.00005%变成99.5%（2026诺贝尔化学奖）",
+    "subject": "chemistry",
+    "template": "molecule-lab",
+    "stage": "published",
+    "status": "正式版",
+    "seconds": 56.733333333333334,
+    "cover": "ChiralAmplificationCover",
+    "narrated": true,
+    "registration": "src/videos/chiral-amplification/Registration.tsx",
+    "content": "src/videos/chiral-amplification/content.json",
+    "assets": "assets/chiral-amplification",
+    "captions": {
+      "file": "src/videos/chiral-amplification/runtime.json"
+    },
+    "timeline": {
+      "file": "src/videos/chiral-amplification/runtime.json",
+      "format": "scenes"
+    },
+    "dependencies": [
+      "src/kits/rod-board"
+    ],
+    "preview": "previews/chiral-amplification.mp4",
+    "smallPreview": "previews/chiral-amplification-small.mp4",
+    "previewCover": "previews/chiral-amplification-cover.png",
+    "subtitles": "previews/chiral-amplification.srt"
+  },
+  {
+    "key": "chiral-ep1",
+    "id": "ChiralEp1",
+    "title": "分子的左右手·上集：手性与卡根的非线性效应",
+    "subject": "chemistry",
+    "template": "molecule-lab",
+    "stage": "published",
+    "status": "正式版",
+    "seconds": 111.80000000000003,
+    "cover": "ChiralEp1Cover",
+    "narrated": true,
+    "registration": "src/videos/chiral-ep1/Registration.tsx",
+    "content": "src/videos/chiral-ep1/content.json",
+    "assets": "assets/chiral-ep1",
+    "captions": {
+      "file": "src/videos/chiral-ep1/runtime.json"
+    },
+    "timeline": {
+      "file": "src/videos/chiral-ep1/runtime.json",
+      "format": "scenes"
+    },
+    "series": {
+      "key": "chiral",
+      "episode": 1
+    },
+    "dependencies": [
+      "src/kits/rod-board",
+      "src/kits/molecule",
+      "src/kits/episode-shell"
+    ],
+    "preview": "previews/chiral-ep1.mp4",
+    "smallPreview": "previews/chiral-ep1-small.mp4",
+    "previewCover": "previews/chiral-ep1-cover.png",
+    "subtitles": "previews/chiral-ep1.srt"
+  },
+  {
+    "key": "chiral-ep2",
+    "id": "ChiralEp2",
+    "title": "分子的左右手·下集：硖合宪三的自我复制反应",
+    "subject": "chemistry",
+    "template": "molecule-lab",
+    "stage": "published",
+    "status": "正式版",
+    "seconds": 83.83333333333334,
+    "cover": "ChiralEp2Cover",
+    "narrated": true,
+    "registration": "src/videos/chiral-ep2/Registration.tsx",
+    "content": "src/videos/chiral-ep2/content.json",
+    "assets": "assets/chiral-ep2",
+    "captions": {
+      "file": "src/videos/chiral-ep2/runtime.json"
+    },
+    "timeline": {
+      "file": "src/videos/chiral-ep2/runtime.json",
+      "format": "scenes"
+    },
+    "series": {
+      "key": "chiral",
+      "episode": 2
+    },
+    "dependencies": [
+      "src/kits/rod-board",
+      "src/kits/molecule",
+      "src/kits/episode-shell"
+    ],
+    "preview": "previews/chiral-ep2.mp4",
+    "smallPreview": "previews/chiral-ep2-small.mp4",
+    "previewCover": "previews/chiral-ep2-cover.png",
+    "subtitles": "previews/chiral-ep2.srt"
   }
 ]
